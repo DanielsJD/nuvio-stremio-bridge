@@ -1,0 +1,39 @@
+# Nuvio Bridge per Mac e Windows
+
+## Installa una sola copia
+
+1. Scarica il pacchetto del tuo sistema dall’[ultima release](https://github.com/DanielsJD/nuvio-stremio-bridge/releases/latest).
+2. **Mac (13.5 o successivo, Apple silicon e Intel).** Apri il DMG, trascina **Nuvio Bridge** in **Applicazioni** ed espelli il disco. Apri la copia in **Applicazioni**. L’app non è firmata da Apple: al primo avvio macOS la blocca. Apri **Impostazioni di Sistema → Privacy e sicurezza**, scorri fino al messaggio su Nuvio Bridge e scegli **Apri comunque**, poi conferma.
+3. **Windows (10 o 11 a 64 bit).** Esegui l’installer. L’installer non è firmato: se SmartScreen lo blocca, scegli **Ulteriori informazioni → Esegui comunque**. Se manca WebView2, segui il collegamento mostrato dall’app.
+4. Nella finestra di **Nuvio Bridge**, attiva i plugin che vuoi usare. Se Stremio è installato sul computer, premi **Installa in Stremio**. Puoi anche copiare il link e aggiungerlo dalla sezione **Addon** di Stremio. Per riunire più plugin usa **Preferisci un solo addon?**.
+
+Sul computer che esegue il Bridge puoi usare Stremio direttamente. L’app si avvia quando accedi e resta attiva anche dopo che chiudi la finestra: lo vedi dall’icona nella barra dei menu (Mac) o nell’area di notifica in basso a destra (Windows; se non la trovi, apri la freccia **^**). Dall’icona controlli lo stato, riapri la finestra con **Apri Nuvio Bridge** o fermi tutto con **Esci da Nuvio Bridge** fino al prossimo accesso. Lascia il computer acceso durante la riproduzione. Per uscire da **Impostazioni app** usa **Torna agli addon** in alto.
+
+## Usa Stremio dal telefono o dalla TV
+
+In cima alla pagina degli addon scegli dove userai Stremio: **Rete di casa** o **Tailscale**.
+
+### Rete di casa
+
+1. Apri **Impostazioni app → Rete di casa** e attiva l’accesso. Torna agli addon e lascia selezionata **Rete di casa**. Questa scelta comprende anche il computer che ospita il Bridge.
+2. Scegli un plugin e premi **Installa in Stremio**, poi conferma in Stremio. Su telefono o TV apri Stremio con lo stesso account, mentre sei sulla rete di casa.
+3. Se la riproduzione non parte, controlla che il computer che ospita il Bridge sia acceso e che i dispositivi siano sulla stessa rete.
+
+Attiva **Rete di casa** solo su una rete fidata. Puoi usare gli addon sul computer che ospita il Bridge anche con questa opzione disattivata.
+
+### Tailscale, anche fuori casa
+
+Collega il computer e il dispositivo Stremio alla stessa rete Tailscale. Nel Bridge premi **Configura Tailscale** in cima agli addon, oppure apri **Impostazioni app → Accesso con Tailscale**. Quando risulta **Collegato**, torna agli addon, scegli **Tailscale** e installa. In Stremio questi addon hanno **(Tailscale)** nel nome, così li distingui da quelli della rete di casa. Usa lo stesso account Stremio sugli altri dispositivi. Il video passa dalla connessione del computer che ospita il Bridge.
+
+## Il Corsaro Viola e debrid
+
+Se usi TorBox, Real-Debrid o AllDebrid, apri **Riproduzione diretta (debrid)** sotto **Il Corsaro Viola** e verifica la tua chiave. Scegli poi una fonte in Stremio. Se il file è in preparazione, riprova dopo. Senza una chiave, l’addon mostra risultati BitTorrent.
+
+## Aggiorna o rimuovi l’app
+
+Se compare un avviso di aggiornamento, segui le indicazioni nell’app. Per aggiornare a mano, scarica il pacchetto dall’[ultima release](https://github.com/DanielsJD/nuvio-stremio-bridge/releases/latest).
+
+- **Mac.** Per aggiornare a mano esci da Nuvio Bridge, sostituisci la copia in **Applicazioni** ed espelli il DMG. Per rimuoverla usa **Impostazioni app → Disinstalla** e sposta l’app nel Cestino. I dati si trovano in `~/Library/Application Support/Nuvio Bridge`.
+- **Windows.** Per aggiornare a mano esegui il nuovo installer. Per rimuovere l’app usa **Impostazioni → App → Nuvio Bridge → Disinstalla**. Puoi scegliere se conservare impostazioni e cache.
+
+Gli addon già installati in Stremio continuano a funzionare dopo l’aggiornamento. Se un video non parte subito dopo, scegli di nuovo la fonte: i link creati prima del riavvio non valgono più.
