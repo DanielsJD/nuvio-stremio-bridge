@@ -39,6 +39,10 @@ Il Bridge per Android fa le ricerche sul telefono e resta attivo in background m
 
 Per aggiornare o rimuovere l’app, segui la [guida Mac e Windows](docs/DESKTOP.md#aggiorna-o-rimuovi-lapp) o la [guida Android](android/README.md#aggiorna-o-rimuovi-lapp).
 
+## Docker self-host
+
+Usa il Bridge su un NAS, un mini PC o un server con Docker. Scarica il pacchetto per il tuo server e segui la [guida self-host](docs/SELF-HOST.md).
+
 ## Plugin e licenza
 
 - [PriSynx](https://github.com/qwertyuiop8899/PriSynx) e [Il Corsaro Viola](https://github.com/qwertyuiop8899/PriSynx/tree/main/corsaroviola) sono di qwertyuiop8899.
