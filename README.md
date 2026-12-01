@@ -41,7 +41,7 @@ Per aggiornare o rimuovere l’app, segui la [guida Mac e Windows](docs/DESKTOP.
 
 ## Docker self-host
 
-Usa il Bridge su un NAS, un mini PC o un server con Docker. Scarica il pacchetto per il tuo server e segui la [guida self-host](docs/SELF-HOST.md).
+Usa il Bridge su un NAS, un mini PC o un server con Docker, Intel/AMD o ARM, con l’immagine `ghcr.io/danielsjd/nuvio-stremio-bridge:latest`. Segui la [guida self-host](docs/SELF-HOST.md).
 
 ## Plugin e licenza
 

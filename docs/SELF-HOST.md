@@ -2,18 +2,56 @@
 
 ## Avvia il Bridge
 
-Scarica il pacchetto per il tuo server. [Intel/AMD](https://github.com/DanielsJD/nuvio-stremio-bridge/releases/latest/download/Nuvio-Bridge-Docker-amd64.zip) · [ARM](https://github.com/DanielsJD/nuvio-stremio-bridge/releases/latest/download/Nuvio-Bridge-Docker-arm64.zip).
+L’immagine `ghcr.io/danielsjd/nuvio-stremio-bridge:latest` funziona su server Intel/AMD e ARM.
 
-1. Estrai il pacchetto Docker per il tuo server (Intel/AMD o ARM) e apri un terminale nella cartella estratta.
-2. Copia `.env.example` in `.env` e scegli la password del configuratore in `BRIDGE_ADMIN_PASSWORD`.
-3. Carica l’immagine e avvia il Bridge.
+1. Crea una cartella per il Bridge e aprila in un terminale.
+2. Crea il file `compose.yaml`:
+
+   ```yaml
+   services:
+     bridge:
+       image: ghcr.io/danielsjd/nuvio-stremio-bridge:latest
+       restart: unless-stopped
+       init: true
+       read_only: true
+       cap_drop: [ALL]
+       security_opt: [no-new-privileges:true]
+       pids_limit: 96
+       mem_limit: 1g
+       env_file: [.env]
+       volumes:
+         - ./config.json:/config/config.json:ro
+         - bridge-cache:/data
+       tmpfs: [/tmp]
+       ports:
+         - "127.0.0.1:${BRIDGE_HTTP_PORT:-7001}:7001"
+   volumes:
+     bridge-cache:
+   ```
+
+3. Crea il file `.env` con la password del configuratore e il file `config.json`:
 
    ```sh
-   docker load -i nuvio-bridge-image.tar.gz
+   echo "BRIDGE_ADMIN_PASSWORD='scegli-una-password'" > .env
+   echo '{ "repositories": [] }' > config.json
+   ```
+
+4. Avvia il Bridge:
+
+   ```sh
    docker compose up -d
    ```
 
-4. Configura l’accesso HTTPS seguendo una delle opzioni qui sotto. Apri `/configure` da quell’indirizzo, accedi e scegli i plugin. Premi **Installa in Stremio** oppure copia il link e aggiungilo nella sezione **Addon** di Stremio.
+5. Configura l’accesso HTTPS seguendo una delle opzioni qui sotto. Apri `/configure` da quell’indirizzo, accedi e scegli i plugin. Premi **Installa in Stremio** oppure copia il link e aggiungilo nella sezione **Addon** di Stremio.
+
+### Senza registry
+
+Se il server non può scaricare da `ghcr.io`, scarica dalla [release](https://github.com/DanielsJD/nuvio-stremio-bridge/releases/latest) il pacchetto Docker per il tuo server (Intel/AMD o ARM). Estrailo, copia `.env.example` in `.env`, scegli la password in `BRIDGE_ADMIN_PASSWORD`, poi esegui:
+
+```sh
+docker load -i nuvio-bridge-image.tar.gz
+docker compose up -d
+```
 
 ## Configura l’accesso per Stremio
 
@@ -28,7 +66,7 @@ Mantieni l’header `Host` originale nel proxy: il bridge lo usa per creare i li
 
 ## Gestione
 
-- **Aggiorna:** scarica il nuovo pacchetto, carica la sua immagine con `docker load -i nuvio-bridge-image.tar.gz` e rilancia `docker compose up -d` dalla cartella in uso. Conserva il file `.env` e il volume Docker.
+- **Aggiorna:** dalla cartella del Bridge esegui `docker compose pull` e poi `docker compose up -d`. Con il pacchetto senza registry, scarica il nuovo pacchetto, carica la sua immagine con `docker load -i nuvio-bridge-image.tar.gz` e rilancia `docker compose up -d`. Conserva il file `.env` e il volume Docker.
 - **Ferma:** `docker compose down`. Le selezioni rimangono salvate nel volume Docker.
 - **Cambia password:** modifica `BRIDGE_ADMIN_PASSWORD` in `.env` ed esegui `docker compose up -d --force-recreate bridge`. Se cambi indirizzo HTTPS, reinstalla gli addon con i nuovi link.
 
