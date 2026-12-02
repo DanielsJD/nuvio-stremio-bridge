@@ -5,7 +5,7 @@
 1. Scarica il pacchetto del tuo sistema dall’[ultima release](https://github.com/DanielsJD/nuvio-stremio-bridge/releases/latest).
 2. **Mac (13.5 o successivo, Apple silicon e Intel).** Apri il DMG, trascina **Nuvio Bridge** in **Applicazioni** ed espelli il disco. Apri la copia in **Applicazioni**. L’app non è firmata da Apple: al primo avvio macOS la blocca. Apri **Impostazioni di Sistema → Privacy e sicurezza**, scorri fino al messaggio su Nuvio Bridge e scegli **Apri comunque**, poi conferma.
 3. **Windows (10 o 11 a 64 bit).** Esegui l’installer. L’installer non è firmato: se SmartScreen lo blocca, scegli **Ulteriori informazioni → Esegui comunque**. Se manca WebView2, segui il collegamento mostrato dall’app.
-4. Nella finestra di **Nuvio Bridge**, attiva i plugin che vuoi usare. Se Stremio è installato sul computer, premi **Installa in Stremio**. Puoi anche copiare il link e aggiungerlo dalla sezione **Addon** di Stremio. Per riunire più plugin usa **Preferisci un solo addon?**.
+4. Nella finestra di **Nuvio Bridge**, attiva i plugin che vuoi usare. Premi **Installa in Stremio**, oppure copia il link e aggiungilo nella sezione **Addon** di Stremio. Per riunire più plugin usa **Preferisci un solo addon?**.
 
 Sul computer che esegue il Bridge puoi usare Stremio direttamente. L’app si avvia quando accedi e resta attiva anche dopo che chiudi la finestra: lo vedi dall’icona nella barra dei menu (Mac) o nell’area di notifica in basso a destra (Windows; se non la trovi, apri la freccia **^**). Dall’icona controlli lo stato, riapri la finestra con **Apri Nuvio Bridge** o fermi tutto con **Esci da Nuvio Bridge** fino al prossimo accesso. Lascia il computer acceso durante la riproduzione. Per uscire da **Impostazioni app** usa **Torna agli addon** in alto.
 
@@ -31,9 +31,15 @@ Se usi TorBox, Real-Debrid o AllDebrid, apri **Riproduzione diretta (debrid)** s
 
 ## Aggiorna o rimuovi l’app
 
-Se compare un avviso di aggiornamento, segui le indicazioni nell’app. Per aggiornare a mano, scarica il pacchetto dall’[ultima release](https://github.com/DanielsJD/nuvio-stremio-bridge/releases/latest).
+La barra in alto mostra la versione installata e lo stato del canale. **Aggiornata** è verde. **Disponibile** è rosso e mostra la versione da installare. **Cerca aggiornamenti** controlla subito. **Aggiorna ora** apre il flusso di installazione con conferma.
+
+Su Mac il controllo automatico parte quando si avvia il processo dell’app e si ripete di norma ogni 24 ore. Su Windows WinSparkle controlla quando scade l’intervallo dall’ultima verifica, di norma 24 ore. Per aggiornare a mano, scarica il pacchetto dall’[ultima release](https://github.com/DanielsJD/nuvio-stremio-bridge/releases/latest).
 
 - **Mac.** Per aggiornare a mano esci da Nuvio Bridge, sostituisci la copia in **Applicazioni** ed espelli il DMG. Per rimuoverla usa **Impostazioni app → Disinstalla** e sposta l’app nel Cestino. I dati si trovano in `~/Library/Application Support/Nuvio Bridge`.
 - **Windows.** Per aggiornare a mano esegui il nuovo installer. Per rimuovere l’app usa **Impostazioni → App → Nuvio Bridge → Disinstalla**. Puoi scegliere se conservare impostazioni e cache.
 
 Gli addon già installati in Stremio continuano a funzionare dopo l’aggiornamento. Se un video non parte subito dopo, scegli di nuovo la fonte: i link creati prima del riavvio non valgono più.
+
+## Usa il Bridge in AIOStreams
+
+Attiva **Compatibilità AIOStreams**, premi **Copia link** per il plugin o per l’addon unico e incollalo in **Custom addon**. Se lo hai già aggiunto in AIOStreams, sostituisci lì il link del Bridge. Scegli una destinazione che il server AIOStreams può raggiungere. Spegni l’interruttore quando vuoi copiare un link per Stremio diretto.

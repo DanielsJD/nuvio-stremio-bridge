@@ -8,9 +8,11 @@ Scarica l’APK dall’[ultima release](https://github.com/DanielsJD/nuvio-strem
 
 ## Aggiorna o rimuovi l’app
 
-Segui l’avviso nell’app oppure scarica l’APK dall’[ultima release](https://github.com/DanielsJD/nuvio-stremio-bridge/releases/latest). Dopo l’aggiornamento riapri il Bridge e avvialo prima di usare Stremio.
+La schermata principale mostra la versione installata. **Aggiornata** è verde. **Disponibile** è rosso e mostra la nuova versione. Premi **Cerca aggiornamenti** per controllare subito o **Aggiorna ora** per aprire la conferma di installazione.
 
-Per rimuovere l’app vai in **Impostazioni → App → Nuvio Bridge → Disinstalla**.
+L’app controlla il canale al primo avvio del processo e quando torni in primo piano dopo 24 ore dall’ultimo controllo. Puoi anche scaricare l’APK dall’[ultima release](https://github.com/DanielsJD/nuvio-stremio-bridge/releases/latest). Dopo l’aggiornamento, riapri il Bridge e avvialo prima di usare Stremio.
+
+Per rimuovere l’app vai in **Impostazioni → App → Nuvio Bridge → Disinstalla**. Se Android rifiuta l’aggiornamento di una vecchia anteprima, rimuovila e installa l’APK della release. Dovrai configurare di nuovo il Bridge e aggiungere i nuovi link a Stremio.
 
 ## Usa Bridge e Stremio sullo stesso dispositivo
 

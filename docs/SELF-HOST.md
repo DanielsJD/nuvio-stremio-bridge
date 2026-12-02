@@ -66,6 +66,8 @@ Mantieni l’header `Host` originale nel proxy: il bridge lo usa per creare i li
 
 ## Gestione
 
+Attiva **Compatibilità AIOStreams**, premi **Copia link** e aggiungi il manifest in **Custom addon**. Il server AIOStreams deve poter raggiungere l’indirizzo del Bridge.
+
 - **Aggiorna:** dalla cartella del Bridge esegui `docker compose pull` e poi `docker compose up -d`. Con il pacchetto senza registry, scarica il nuovo pacchetto, carica la sua immagine con `docker load -i nuvio-bridge-image.tar.gz` e rilancia `docker compose up -d`. Conserva il file `.env` e il volume Docker.
 - **Ferma:** `docker compose down`. Le selezioni rimangono salvate nel volume Docker.
 - **Cambia password:** modifica `BRIDGE_ADMIN_PASSWORD` in `.env` ed esegui `docker compose up -d --force-recreate bridge`. Se cambi indirizzo HTTPS, reinstalla gli addon con i nuovi link.

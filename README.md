@@ -37,6 +37,8 @@ Il Bridge per Android fa le ricerche sul telefono e resta attivo in background m
 
 ## Aggiorna l’app
 
+La schermata principale mostra la versione installata e indica quando c’è una nuova build. Puoi usare **Cerca aggiornamenti** per controllare subito.
+
 Per aggiornare o rimuovere l’app, segui la [guida Mac e Windows](docs/DESKTOP.md#aggiorna-o-rimuovi-lapp) o la [guida Android](android/README.md#aggiorna-o-rimuovi-lapp).
 
 ## Docker self-host
