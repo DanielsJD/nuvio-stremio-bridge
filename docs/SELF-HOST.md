@@ -80,6 +80,10 @@ Il bridge controlla i plugin attivi all’avvio e ogni 30 minuti. Scarica il cod
 
 Gli aggiornamenti automatici si basano sulla fiducia negli autori dei plugin. Per usare solo le versioni fissate nel bridge, aggiungi `BRIDGE_PLUGIN_UPDATES=pin` a `.env` e ricrea il container.
 
+## Audio doppiato fuori sincrono
+
+Alcuni plugin uniscono il video di un server con l’audio italiano di un altro, e le due tracce possono essere sfasate. Il bridge corregge i tempi dell’audio prima di inviarlo a Stremio. Usa lo sfasamento indicato dal plugin o dal servizio di misura e, dove non basta, lo misura da sé confrontando brevi campioni delle due tracce. La prima volta che apri un episodio la riproduzione può partire qualche secondo dopo; la misura resta salvata nel volume Docker. Per disattivare solo la misura del bridge aggiungi `BRIDGE_AUDIO_MEASURE=0` a `.env`; per disattivare tutta la correzione `BRIDGE_AUDIO_ALIGN=0`. Ricrea poi il container.
+
 ## Istanze già configurate
 
 Puoi aggiornare senza cambiare `.env`: il bridge continua a usare l’indirizzo e la chiave già impostati.
