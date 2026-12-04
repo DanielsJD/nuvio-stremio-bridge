@@ -43,3 +43,5 @@ Gli addon già installati in Stremio continuano a funzionare dopo l’aggiorname
 ## Usa il Bridge in AIOStreams
 
 Attiva **Compatibilità AIOStreams**, premi **Copia link** per il plugin o per l’addon unico e incollalo in **Custom addon**. Se lo hai già aggiunto in AIOStreams, sostituisci lì il link del Bridge. Scegli una destinazione che il server AIOStreams può raggiungere. Spegni l’interruttore quando vuoi copiare un link per Stremio diretto.
+
+Un’istanza pubblica di AIOStreams gira su un server esterno alla tua rete: non raggiunge i link **Rete di casa** e **Tailscale** del Bridge, quindi in AIOStreams non compaiono fonti. In questo caso installa il Bridge direttamente in Stremio, con Tailscale attivo sul dispositivo da cui guardi. Per tenerlo dentro AIOStreams serve un’istanza AIOStreams self-hosted collegata alla stessa rete Tailscale; anche così, il dispositivo da cui guardi deve stare nella rete Tailscale, perché il video arriva dal Bridge.

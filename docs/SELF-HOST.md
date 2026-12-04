@@ -98,6 +98,7 @@ Puoi aggiornare senza cambiare `.env`: il bridge continua a usare l’indirizzo 
 | Manifest 404 | Verifica che il plugin sia attivo e copia di nuovo il link dal configuratore. |
 | Plugin non attivabile | Controlla che il bridge possa raggiungere Internet. Se la fonte non è disponibile, riprova più tardi. In modalità `pin`, gli script cambiati richiedono un nuovo catalogo. |
 | Nessuna fonte | La ricerca parte dal server che ospita il bridge. I risultati possono variare a seconda della rete. |
+| AIOStreams non trova fonti con un link Tailscale | Un’istanza pubblica di AIOStreams non raggiunge la tua rete Tailscale. Installa il Bridge direttamente in Stremio, con Tailscale attivo sul dispositivo da cui guardi, oppure usa un’istanza AIOStreams self-hosted collegata alla stessa rete Tailscale. |
 | Un torrent non parte | Servono un client Stremio compatibile con i torrent e peer disponibili. |
 
 Per leggere i log: `docker compose logs --tail=100 bridge`.
