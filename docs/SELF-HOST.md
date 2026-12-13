@@ -42,7 +42,7 @@ L’immagine `ghcr.io/danielsjd/nuvio-stremio-bridge:latest` funziona su server 
    docker compose up -d
    ```
 
-5. Configura l’accesso HTTPS seguendo una delle opzioni qui sotto. Apri `/configure` da quell’indirizzo, accedi e scegli i plugin. Premi **Installa in Stremio** oppure copia il link e aggiungilo nella sezione **Addon** di Stremio.
+5. [Configura HTTPS](#configura-laccesso-per-stremio). Apri `/configure`, accedi e scegli i plugin. Premi **Installa in Stremio** o copia il link in **Addon** su Stremio.
 
 ### Senza registry
 
@@ -55,44 +55,42 @@ docker compose up -d
 
 ## Configura l’accesso per Stremio
 
-Docker espone il Bridge sulla porta `7001` del computer che lo ospita, accessibile dal computer stesso. Usa una delle opzioni qui sotto per ottenere un indirizzo HTTPS raggiungibile dai dispositivi su cui usi Stremio. Puoi mantenerlo nella tua rete privata con Tailscale Serve.
+Configura un indirizzo HTTPS raggiungibile dai dispositivi che usano Stremio. Docker espone il Bridge solo sul computer che lo ospita.
 
 | Se usi… | Configurazione |
 | --- | --- |
 | Un reverse proxy o un tunnel | Inoltra il tuo indirizzo HTTPS a `http://127.0.0.1:7001` se il proxy gira sullo stesso host. Se gira sulla stessa rete Docker del bridge, usa `http://bridge:7001`. |
 | Una rete privata, per esempio Tailscale | Configura un indirizzo HTTPS nella rete privata e collegaci anche i dispositivi su cui usi Stremio. Con Tailscale Serve sullo stesso host, la destinazione è `http://127.0.0.1:7001`. |
 
-Mantieni l’header `Host` originale nel proxy: il bridge lo usa per creare i link Stremio. Apri `/configure` dal dispositivo che userai con Stremio. Se usi un proxy, evita di registrare o mettere in cache le richieste ai percorsi `/a/…`: contengono la chiave d’installazione.
+Mantieni l’header `Host` originale. Evita log e cache dei percorsi `/a/…`, che contengono la chiave d’installazione.
 
-Per **Download HLS**, configura il proxy affinché inoltri `User-Agent`, `Accept`, `Range` e `If-Range` come li ha inviati il client. Mantieni i reindirizzamenti sullo stesso host.
+Per **Download HLS**, inoltra `User-Agent`, `Accept`, `Range` e `If-Range` come li invia il client. Mantieni i reindirizzamenti sullo stesso host.
 
 ## Gestione
 
 Attiva **Compatibilità AIOStreams**, premi **Copia link** e aggiungi il manifest in **Custom addon**. Il server AIOStreams deve poter raggiungere l’indirizzo del Bridge.
 
-- **Aggiorna:** dalla cartella del Bridge esegui `docker compose pull` e poi `docker compose up -d`. Con il pacchetto senza registry, scarica il nuovo pacchetto, carica la sua immagine con `docker load -i nuvio-bridge-image.tar.gz` e rilancia `docker compose up -d`. Conserva il file `.env` e il volume Docker.
+- **Aggiorna.** Esegui `docker compose pull` e `docker compose up -d`. Se usi lo ZIP, ripeti i passaggi in [Senza registry](#senza-registry). Conserva `.env` e il volume Docker.
 - **Ferma:** `docker compose down`. Le selezioni rimangono salvate nel volume Docker.
 - **Cambia password:** modifica `BRIDGE_ADMIN_PASSWORD` in `.env` ed esegui `docker compose up -d --force-recreate bridge`. Se cambi indirizzo HTTPS, reinstalla gli addon con i nuovi link.
 
-Tieni privati il file `.env` e i link d’installazione. Il bridge salva la chiave dei link nel volume Docker: conserva il volume durante gli aggiornamenti.
+Tieni privati `.env` e i link d’installazione. Il volume Docker conserva le impostazioni e la chiave dei link.
 
 ## Scarica un video da una fonte HLS
 
-Attiva **Download HLS** nel configuratore. In Stremio aggiorna le fonti dell’addon diretto e premi **Scarica** sulla stessa voce che usi per guardare il video.
+Attiva **Download HLS** nel configuratore e riapri le fonti nell’addon diretto di Stremio. Su un client compatibile, premi **Scarica** sulla stessa voce che usi per guardare il video.
 
-Se Stremio mostra 0% all’inizio, controlla l’avanzamento sotto **Download HLS** nel configuratore. Lascia acceso il Bridge fino alla fine.
+Se Stremio mostra 0% all’inizio, lascia il download attivo e controlla l’avanzamento sotto **Download HLS**. Se avevi salvato una playlist `.m3u8`, avvia un nuovo download.
 
-L’MP4 si salva sul dispositivo da cui scarichi. Il Bridge può usare spazio temporaneo sul computer che lo ospita durante la preparazione.
+L’MP4 si salva sul dispositivo da cui scarichi. Il Bridge può usare spazio temporaneo sul computer che lo ospita.
 
 ## Aggiornamenti dei plugin
 
-Il bridge controlla i plugin attivi all’avvio e ogni 30 minuti. Scarica il codice dai tre progetti elencati nel README e applica gli aggiornamenti senza cambiare i link Stremio. Se il download fallisce o uno script non è valido, continua a usare l’ultima copia disponibile.
-
-Gli aggiornamenti automatici si basano sulla fiducia negli autori dei plugin. Per usare solo le versioni fissate nel bridge, aggiungi `BRIDGE_PLUGIN_UPDATES=pin` a `.env` e ricrea il container.
+Il Bridge controlla gli aggiornamenti dei plugin attivi all’avvio e ogni 30 minuti. I link Stremio restano validi. Per usare le versioni fissate nel Bridge, imposta `BRIDGE_PLUGIN_UPDATES=pin` in `.env` e ricrea il container.
 
 ## Audio doppiato fuori sincrono
 
-Alcuni plugin uniscono il video di un server con l’audio italiano di un altro, e le due tracce possono essere sfasate. Il bridge corregge i tempi dell’audio prima di inviarlo a Stremio. Usa lo sfasamento indicato dal plugin o dal servizio di misura e, dove non basta, lo misura da sé confrontando brevi campioni delle due tracce. La prima volta che apri un episodio la riproduzione può partire qualche secondo dopo; la misura resta salvata nel volume Docker. Per disattivare solo la misura del bridge aggiungi `BRIDGE_AUDIO_MEASURE=0` a `.env`; per disattivare tutta la correzione `BRIDGE_AUDIO_ALIGN=0`. Ricrea poi il container.
+Il Bridge può riallineare l’audio al video. Alla prima riproduzione, la misurazione può richiedere qualche secondo. Per disattivare la misurazione imposta `BRIDGE_AUDIO_MEASURE=0`. Per disattivare il riallineamento imposta `BRIDGE_AUDIO_ALIGN=0`. Ricrea il container.
 
 ## Istanze già configurate
 

@@ -1,6 +1,6 @@
 # Nuvio Bridge per Android
 
-Nuvio Bridge per Android 11 o successivo fa le ricerche sul dispositivo e resta attivo in background mentre usi Stremio. Puoi usarlo sullo stesso dispositivo o servire gli altri dispositivi della rete di casa. L’accesso con Tailscale è disponibile nelle app per Mac e Windows.
+Nuvio Bridge richiede Android 11 o successivo. Puoi usare Stremio sullo stesso dispositivo o sugli altri dispositivi della rete di casa.
 
 ## Installa
 
@@ -8,17 +8,15 @@ Scarica l’APK dall’[ultima release](https://github.com/DanielsJD/nuvio-strem
 
 ## Aggiorna o rimuovi l’app
 
-La schermata principale mostra la versione installata. **Aggiornata** è verde. **Disponibile** è rosso e mostra la nuova versione. Premi **Cerca aggiornamenti** per controllare subito o **Aggiorna ora** per aprire la conferma di installazione.
+Usa **Cerca aggiornamenti** e, quando disponibile, **Aggiorna ora**. Puoi anche scaricare l’APK dall’[ultima release](https://github.com/DanielsJD/nuvio-stremio-bridge/releases/latest). Dopo l’aggiornamento, avvia il Bridge prima di usare Stremio.
 
-L’app controlla il canale al primo avvio del processo e quando torni in primo piano dopo 24 ore dall’ultimo controllo. Puoi anche scaricare l’APK dall’[ultima release](https://github.com/DanielsJD/nuvio-stremio-bridge/releases/latest). Dopo l’aggiornamento, riapri il Bridge e avvialo prima di usare Stremio.
-
-Per rimuovere l’app vai in **Impostazioni → App → Nuvio Bridge → Disinstalla**. Se Android rifiuta l’aggiornamento di una vecchia anteprima, rimuovila e installa l’APK della release. Dovrai configurare di nuovo il Bridge e aggiungere i nuovi link a Stremio.
+Per rimuoverlo usa **Impostazioni → App → Nuvio Bridge → Disinstalla**. Se Android rifiuta l’aggiornamento di una vecchia anteprima, disinstallala e usa l’APK della release. In quel caso dovrai configurare di nuovo il Bridge e aggiungere i nuovi link.
 
 ## Usa Bridge e Stremio sullo stesso dispositivo
 
 1. Accedi con **lo stesso account** nell’app Stremio e in Stremio Web, nel browser del dispositivo.
 2. In Nuvio Bridge scegli un plugin e premi **Apri Stremio Web**. Il Bridge si avvia e copia il link. Se il browser non mostra l’installazione, incolla il link nella sezione **Addon** di Stremio Web e consenti l’accesso alla rete locale se il browser lo chiede.
-3. Installa l’addon da Stremio Web, poi apri l’app Stremio: l’addon compare grazie all’account.
+3. Installa l’addon in Stremio Web, poi apri l’app Stremio.
 4. Le volte successive, avvia Nuvio Bridge prima di aprire Stremio. Per fermarlo usa l’app o la notifica.
 
 ## Usa la rete di casa
