@@ -31,6 +31,10 @@ Per usare gli addon anche da telefono o TV scegli in cima alla pagina:
 
 In entrambi i casi usa lo stesso account Stremio su tutti i dispositivi. Tutti i passaggi sono nella [guida Mac e Windows](docs/DESKTOP.md).
 
+## Download HLS
+
+Se usi il Bridge per Mac, Windows o Docker, puoi attivare **Download HLS** nel configuratore. Sui client compatibili, nell’addon diretto di Stremio trovi una sola voce per guardare il video o salvarlo in MP4. [Come funziona e quali client sono stati provati](docs/SELF-HOST.md#scarica-un-video-da-una-fonte-hls).
+
 ## Android
 
 Il Bridge per Android fa le ricerche sul telefono e resta attivo in background mentre usi Stremio. Per installare gli addon apri **Stremio Web** dal Bridge, con lo stesso account dell’app Stremio. [Guida Android](android/README.md).

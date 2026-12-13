@@ -74,6 +74,32 @@ Attiva **Compatibilità AIOStreams**, premi **Copia link** e aggiungi il manifes
 
 Tieni privati il file `.env` e i link d’installazione. Il bridge salva la chiave dei link nel volume Docker: conserva il volume durante gli aggiornamenti.
 
+## Scarica un video da una fonte HLS
+
+Nel configuratore del Bridge personale attiva **Download HLS**. L’opzione è spenta alla prima installazione. Se avevi già attivato i download, li ritrovi accesi e vedi una sola voce per fonte.
+
+Aggiorna le fonti nell’addon diretto di Stremio. Per guardare il video tocca la fonte, per salvarlo usa il comando di download sulla stessa voce. Non serve reinstallare l’addon. Il profilo AIOStreams resta invariato.
+
+La voce unica riconosce le richieste osservate su iPhone (Stremio build 29) e quelle del gestore download di Stremio 5.1.32 per Mac. Su Mac il gestore non dichiara il nome dell’app. Il Bridge considera la combinazione delle intestazioni ricevute. Un altro client con la stessa richiesta minimale può quindi ricevere il rinvio all’MP4. Il lettore e le richieste non riconosciute conservano HLS. Il riconoscimento del comando di download di Stremio per Windows è ancora da verificare.
+
+Se hai già scaricato un piccolo file `.m3u8`, riapri le fonti nell’addon diretto e avvia un nuovo download. La playlist esistente non si aggiorna. Sul Mac, se il file temporaneo scade durante una pausa, avvia il download da capo. Le dirette e alcune varianti HLS non sono scaricabili. L’MP4 contiene il video e fino a quattro tracce audio. I sottotitoli esterni restano disponibili solo durante lo streaming.
+
+### Attesa e ripresa
+
+Il Bridge prepara fino a due MP4 alla volta. Altri due possono aspettare il primo posto libero. Lascia attivo il download in Stremio anche se mostra il nome della playlist e lo 0%. Nel configuratore sotto **Download HLS** puoi vedere «in attesa», la percentuale dei segmenti elaborati e infine «pronto». Quando il file è pronto il trasferimento al dispositivo può essere ancora in corso.
+
+Quando possibile il Bridge indica la dimensione totale e permette di riprendere il trasferimento dallo stesso link. Il conteggio e la ripresa dipendono anche dall’app. Se leggi «Zero KB» con il nome MP4, verifica la riproduzione offline prima di scaricarlo di nuovo. Se il Bridge è ancora occupato dopo circa sei minuti o ci sono già due file in attesa, riprova appena si libera un posto.
+
+### Spazio per i file grandi
+
+**Torrent, debrid e file diretti** seguono un percorso indipendente. Per un torrent da 50 GB serve spazio sul dispositivo che lo salva. Il Bridge passa a Stremio i riferimenti del torrent, un link o i dati in transito. Non deve conservare una seconda copia da 50 GB. Restano valide le condizioni del servizio e del dispositivo.
+
+**Per le fonti HLS** il Bridge unisce i segmenti video e audio in un MP4. Il file finale si salva sul dispositivo che scarica. Per indicare la dimensione esatta e consentire la ripresa, il Bridge può usare spazio temporaneo sul computer che lo ospita. La cache temporanea cresce con i dati scritti, fino a 64 GiB complessivi, e cerca di lasciare libero almeno un quarto dello spazio disponibile prima della cache, con un minimo di 2 GiB. Può eliminare i file inattivi quando serve spazio, quando scade il link o dopo 15 minuti di inattività. Il limite di lettura per ogni video HLS è di 64 GiB di segmenti, audio incluso, per una durata massima di quattro ore.
+
+Se il computer che ospita il Bridge ha poco spazio, il Bridge invia l’MP4 al dispositivo mentre lo compone. Lo stesso accade se la preparazione supera circa sei minuti dall’inizio della richiesta. In questi casi la dimensione totale può mancare. Se lo spazio finisce durante il trasferimento, il Bridge invia i dati rimanenti direttamente e libera i dati temporanei appena tutti i lettori li hanno ricevuti. Un download interrotto può dover ricominciare da zero.
+
+Lascia acceso il Bridge durante il download. Dopo un riavvio aggiorna le fonti. Se usi un proxy, conserva `User-Agent`, `Accept`, `Range`, `If-Range` e i reindirizzamenti sullo stesso host. Evita di aggiungere `User-Agent` o `Accept` quando il client li omette.
+
 ## Aggiornamenti dei plugin
 
 Il bridge controlla i plugin attivi all’avvio e ogni 30 minuti. Scarica il codice dai tre progetti elencati nel README e applica gli aggiornamenti senza cambiare i link Stremio. Se il download fallisce o uno script non è valido, continua a usare l’ultima copia disponibile.

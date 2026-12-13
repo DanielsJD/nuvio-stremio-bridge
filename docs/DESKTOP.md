@@ -29,6 +29,18 @@ Collega il computer e il dispositivo Stremio alla stessa rete Tailscale. Nel Bri
 
 Se usi TorBox, Real-Debrid o AllDebrid, apri **Riproduzione diretta (debrid)** sotto **Il Corsaro Viola** e verifica la tua chiave. Scegli poi una fonte in Stremio. Se il file è in preparazione, riprova dopo. Senza una chiave, l’addon mostra risultati BitTorrent.
 
+## Scarica per la visione offline
+
+Nella pagina degli addon attiva **Download HLS** e aggiorna le fonti nell’addon diretto di Stremio. Sui client compatibili puoi guardare il video o salvarlo in MP4 dalla stessa voce. Se avevi già attivato i download, li ritrovi accesi.
+
+Il riconoscimento si basa sulle richieste osservate su iPhone, iPad e Mac. Resta da verificare su Stremio per Windows.
+
+Su Stremio 5 per Mac, se una vecchia voce risulta completata ma contiene solo un file `.m3u8` di pochi KB, riapri le fonti e avvia un nuovo download. La playlist già salvata rimane tale anche dopo l’aggiornamento del Bridge.
+
+Il Bridge prepara fino a due MP4 per volta. Altri due possono aspettare il primo posto libero. Sotto l’interruttore puoi vedere lo stato dei file. Lascia il download attivo anche se l’app resta allo 0% durante l’attesa. Tieni acceso il computer.
+
+Il video si salva sul dispositivo che scarica. Per consentire la ripresa, il Bridge può usare spazio temporaneo sul computer che lo ospita. Se manca spazio, il Bridge invia l’MP4 mentre lo compone. Torrent e file debrid non usano questa cache. Vedi [spazio, ripresa e compatibilità](SELF-HOST.md#scarica-un-video-da-una-fonte-hls).
+
 ## Aggiorna o rimuovi l’app
 
 La barra in alto mostra la versione installata e lo stato del canale. **Aggiornata** è verde. **Disponibile** è rosso e mostra la versione da installare. **Cerca aggiornamenti** controlla subito. **Aggiorna ora** apre il flusso di installazione con conferma.
