@@ -33,7 +33,7 @@ In entrambi i casi usa lo stesso account Stremio su tutti i dispositivi. Tutti i
 
 ## Download HLS
 
-Se usi il Bridge per Mac, Windows o Docker, puoi attivare **Download HLS** nel configuratore. Sui client compatibili, nell’addon diretto di Stremio trovi una sola voce per guardare il video o salvarlo in MP4. [Come funziona e quali client sono stati provati](docs/SELF-HOST.md#scarica-un-video-da-una-fonte-hls).
+Se usi il Bridge per Mac, Windows o Docker, puoi attivare **Download HLS** nel configuratore. Sui client compatibili, nell’addon diretto di Stremio trovi una sola voce per guardare il video o salvarlo in MP4. [Guida ai download HLS](docs/SELF-HOST.md#scarica-un-video-da-una-fonte-hls).
 
 ## Android
 
